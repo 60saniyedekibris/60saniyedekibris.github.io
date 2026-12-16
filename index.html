@@ -54,7 +54,18 @@
   h1 em { font-style: normal; color: var(--red-2); }
   .lead { color: var(--muted); font-size: 1.1rem; max-width: 520px; }
   .cta { display: flex; gap: 12px; margin-top: 28px; flex-wrap: wrap; }
-  .hero-logo { justify-self: center; width: min(320px, 80vw); filter: drop-shadow(0 30px 60px rgba(215,20,26,.35)); }
+  .hero-shot {
+    justify-self: center; width: min(280px, 70vw); aspect-ratio: 9/16; object-fit: cover;
+    border-radius: 28px; border: 6px solid #1f1f22; box-shadow: 0 30px 80px rgba(215,20,26,.35);
+  }
+  .shot-cap { text-align: center; color: var(--muted); font-size: .8rem; margin-top: 10px; }
+
+  /* İlkeler */
+  .rules { padding: 0 0 56px; }
+  .rules ul { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .rules li { background: var(--panel); border: 1px solid var(--line); border-left: 3px solid var(--red); border-radius: 10px; padding: 18px; }
+  .rules li b { display: block; margin-bottom: 4px; }
+  .rules li span { color: var(--muted); font-size: .92rem; }
   .date { margin-top: 22px; font-size: .85rem; color: var(--muted); }
 
   /* Özellikler */
@@ -95,14 +106,15 @@
   @media (max-width: 860px) {
     .hero { padding: 44px 0 36px; }
     .hero .wrap { grid-template-columns: 1fr; text-align: center; gap: 28px; }
-    .hero-logo { order: -1; width: 180px; }
+    .hero-shot { width: 220px; }
+    .rules ul { grid-template-columns: 1fr 1fr; }
     .lead { margin: 0 auto; }
     .cta { justify-content: center; }
     .grid3, .grid4 { grid-template-columns: 1fr 1fr; }
     header .btn { display: none; }
   }
   @media (max-width: 520px) {
-    .grid3 { grid-template-columns: 1fr; }
+    .grid3, .rules ul { grid-template-columns: 1fr; }
     .tip .box { padding: 24px; }
   }
 </style>
@@ -141,7 +153,10 @@
         </div>
         <p class="date" id="date"></p>
       </div>
-      <img class="hero-logo" src="logo.png" alt="60 Saniyede Kıbrıs Gündemi logosu">
+      <div>
+        <img class="hero-shot" src="ornek-harita.jpg" alt="Videodan bir kare: haberin geçtiği yerler Kıbrıs haritasında">
+        <p class="shot-cap">16 Aralık videosundan bir kare</p>
+      </div>
     </div>
   </section>
 
@@ -179,6 +194,19 @@
           <div class="go">Takip et →</div>
         </a>
       </div>
+    </div>
+  </section>
+
+  <section class="rules">
+    <div class="wrap">
+      <h2>İlkelerimiz</h2>
+      <p class="sub">Haberi nasıl hazırlıyoruz?</p>
+      <ul>
+        <li><b>Kaynak gösteririz</b><span>Her haber, yayımlayan kurumun ya da resmi açıklamanın adıyla verilir.</span></li>
+        <li><b>Yorum katmayız</b><span>Ne olduğunu anlatırız; kimin haklı olduğuna izleyici karar verir.</span></li>
+        <li><b>İki tarafı da veririz</b><span>Kuzey ve Güney Kıbrıs gündemi aynı dikkatle izlenir.</span></li>
+        <li><b>Hata olursa düzeltiriz</b><span>Yanlış bir bilgi fark edilirse açıkça düzeltilir.</span></li>
+      </ul>
     </div>
   </section>
 
