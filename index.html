@@ -283,7 +283,7 @@
       if (h) { row.innerHTML = h; document.getElementById('info').hidden = false; }
     }
     function tl(n) { return n.toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' TL'; }
-    fetch('https://api.frankfurter.app/latest?from=TRY&to=GBP,EUR,USD')
+    fetch('https://open.er-api.com/v6/latest/TRY')
       .then(function (r) { return r.json(); })
       .then(function (j) {
         var r = j.rates;
