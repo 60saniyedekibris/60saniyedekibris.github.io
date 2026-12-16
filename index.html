@@ -39,6 +39,12 @@
   .dot { width: 8px; height: 8px; border-radius: 50%; background: #fff; animation: blink 1.4s infinite; }
   @keyframes blink { 50% { opacity: .25; } }
   .ticker span.sep { opacity: .6; }
+  .info { background: #141416; border-bottom: 1px solid var(--line); font-size: .82rem; }
+  .info .wrap { display: flex; gap: 22px; align-items: center; min-height: 36px; overflow-x: auto; white-space: nowrap; scrollbar-width: none; }
+  .info b { color: var(--muted); font-weight: 600; margin-right: 6px; }
+  .info .v { font-weight: 700; }
+  .info .grp { display: inline-flex; gap: 16px; }
+  .info .lbl { color: var(--red); font-weight: 800; letter-spacing: .06em; font-size: .72rem; }
 
   /* Başlık */
   header { border-bottom: 1px solid var(--line); }
@@ -156,6 +162,9 @@
     <span class="sep">|</span><span>HER GÜN 60 SANİYE</span>
   </div>
 </div>
+<div class="info" id="info" hidden>
+  <div class="wrap" id="info-row"></div>
+</div>
 
 <header>
   <div class="wrap">
@@ -265,6 +274,35 @@
   var d = new Date();
   document.getElementById('date').textContent = d.toLocaleDateString('tr-TR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
   document.getElementById('yr').textContent = d.getFullYear();
+
+  // Döviz ve hava durumu (ücretsiz, anahtarsız kaynaklar). Biri gelmezse o kısım görünmez.
+  (function () {
+    var row = document.getElementById('info-row'), parts = { fx: '', wx: '' };
+    function show() {
+      var h = parts.fx + parts.wx;
+      if (h) { row.innerHTML = h; document.getElementById('info').hidden = false; }
+    }
+    function tl(n) { return n.toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' TL'; }
+    fetch('https://api.frankfurter.app/latest?from=TRY&to=GBP,EUR,USD')
+      .then(function (r) { return r.json(); })
+      .then(function (j) {
+        var r = j.rates;
+        parts.fx = '<span class="grp"><span class="lbl">DÖVİZ</span>' +
+          '<span><b>Sterlin</b><span class="v">' + tl(1 / r.GBP) + '</span></span>' +
+          '<span><b>Euro</b><span class="v">' + tl(1 / r.EUR) + '</span></span>' +
+          '<span><b>Dolar</b><span class="v">' + tl(1 / r.USD) + '</span></span></span>';
+        show();
+      }).catch(function () {});
+    var cities = ['Lefkoşa', 'Girne', 'Mağusa'];
+    fetch('https://api.open-meteo.com/v1/forecast?latitude=35.17,35.34,35.12&longitude=33.36,33.32,33.94&current=temperature_2m&timezone=auto')
+      .then(function (r) { return r.json(); })
+      .then(function (j) {
+        var h = '<span class="grp"><span class="lbl">HAVA</span>';
+        j.forEach(function (c, i) { h += '<span><b>' + cities[i] + '</b><span class="v">' + Math.round(c.current.temperature_2m) + '°C</span></span>'; });
+        parts.wx = h + '</span>';
+        show();
+      }).catch(function () {});
+  })();
 </script>
 </body>
 </html>
