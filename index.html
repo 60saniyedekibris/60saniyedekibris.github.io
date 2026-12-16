@@ -126,6 +126,12 @@
   .tip h2 { margin-bottom: 6px; }
   .tip p { color: var(--muted); max-width: 560px; }
 
+  .quick .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; padding-bottom: 24px; }
+  .qbtn { display: flex; flex-direction: column; gap: 2px; padding: 16px 20px; border-radius: 12px; background: var(--panel);
+    border: 1px solid var(--line); font-weight: 700; transition: border-color .15s; }
+  .qbtn:hover { border-color: var(--red); }
+  .qbtn small { color: var(--muted); font-weight: 400; font-size: .78rem; }
+  @media (max-width: 520px) { .quick .wrap { grid-template-columns: 1fr; } }
   footer { border-top: 1px solid var(--line); padding: 28px 0; color: var(--muted); font-size: .85rem; }
   footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
   footer .tags { justify-content: flex-start; gap: 8px; margin-top: 18px; font-size: .75rem; }
@@ -250,6 +256,13 @@
         <li><b>İki tarafı da veririz</b><span>Kuzey ve Güney Kıbrıs gündemi aynı dikkatle izlenir.</span></li>
         <li><b>Hata olursa düzeltiriz</b><span>Yanlış bir bilgi fark edilirse açıkça düzeltilir.</span></li>
       </ul>
+    </div>
+  </section>
+
+  <section class="quick">
+    <div class="wrap">
+      <a class="qbtn" href="https://kteb.org/dp/?lang=tr" target="_blank" rel="noopener">💊 Nöbetçi eczaneler <small>Kıbrıs Türk Eczacılar Birliği</small></a>
+      <a class="qbtn" href="https://www.facebook.com/K%C4%B1br%C4%B1s-T%C3%BCrk-Elektrik-Kurumu-138599069805106" target="_blank" rel="noopener">⚡ Planlı elektrik kesintileri <small>KIB-TEK resmi sayfası</small></a>
     </div>
   </section>
 
