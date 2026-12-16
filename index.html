@@ -58,6 +58,16 @@
     justify-self: center; width: min(280px, 70vw); aspect-ratio: 9/16; object-fit: cover;
     border-radius: 28px; border: 6px solid #1f1f22; box-shadow: 0 30px 80px rgba(215,20,26,.35);
   }
+  .shot-link { position: relative; display: block; width: fit-content; margin: 0 auto; }
+  .shot-link .hero-shot { display: block; }
+  .play {
+    position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%);
+    width: 72px; height: 72px; border-radius: 50%; background: rgba(215,20,26,.92);
+    display: grid; place-items: center; box-shadow: 0 8px 30px rgba(0,0,0,.5); transition: transform .2s;
+  }
+  .play::after { content: ""; margin-left: 6px; border-left: 24px solid #fff; border-top: 15px solid transparent; border-bottom: 15px solid transparent; }
+  .shot-link:hover .play { transform: translate(-50%,-50%) scale(1.1); }
+  .follow-note { font-size: .9rem; margin-top: 8px; color: #fff; font-weight: 600; }
   .shot-cap { text-align: center; color: var(--muted); font-size: .8rem; margin-top: 10px; }
 
   /* İlkeler */
@@ -154,8 +164,11 @@
         <p class="date" id="date"></p>
       </div>
       <div>
-        <img class="hero-shot" src="ornek-harita.jpg" alt="Videodan bir kare: haberin geçtiği yerler Kıbrıs haritasında">
-        <p class="shot-cap">16 Aralık videosundan bir kare</p>
+        <a class="shot-link" href="https://www.instagram.com/60saniyedekibrisgundemi/" target="_blank" rel="noopener" aria-label="Son videoyu Instagram'da izle">
+          <img class="hero-shot" src="ornek-harita.jpg" alt="Videodan bir kare: haberin geçtiği yerler Kıbrıs haritasında">
+          <span class="play"></span>
+        </a>
+        <p class="shot-cap">Bir kare · son video için tıkla</p>
       </div>
     </div>
   </section>
@@ -216,6 +229,7 @@
         <div>
           <h2>Haber ihbar hattı</h2>
           <p>Bölgende bir olay mı var? Fotoğraf ya da kısa notla bize yaz, doğrulayıp gündeme taşıyalım.</p>
+          <p class="follow-note">Haberin yayımlanınca seni etiketleyelim: hesabımızı takip etmeyi unutma.</p>
         </div>
         <a class="btn" href="https://ig.me/m/60saniyedekibrisgundemi">Mesaj gönder</a>
       </div>
