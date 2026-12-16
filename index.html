@@ -25,6 +25,14 @@
   .wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
 
   /* Üst bant */
+  .bg { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+  .bg-map { position: absolute; top: 50%; left: 50%; width: min(1400px, 160vw); transform: translate(-50%,-50%); opacity: .13; }
+  .bg-words { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: space-around; transform: rotate(-8deg) scale(1.2); }
+  .bg-row { white-space: nowrap; font-size: clamp(3rem, 9vw, 7rem); font-weight: 900; letter-spacing: .02em;
+    color: transparent; -webkit-text-stroke: 1px rgba(255,255,255,.06); animation: kay 60s linear infinite; }
+  .bg-row:nth-child(even) { animation-direction: reverse; -webkit-text-stroke-color: rgba(215,20,26,.12); }
+  @keyframes kay { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+  @media (prefers-reduced-motion: reduce) { .bg-row { animation: none; } }
   .ticker { background: var(--red); font-size: .8rem; font-weight: 700; letter-spacing: .08em; }
   .ticker .wrap { display: flex; gap: 14px; align-items: center; height: 34px; overflow: hidden; white-space: nowrap; }
   .live { display: inline-flex; align-items: center; gap: 6px; }
@@ -130,6 +138,15 @@
 </style>
 </head>
 <body>
+<div class="bg" aria-hidden="true">
+  <svg class="bg-map" viewBox="0 0 202 124"><path fill="rgba(215,20,26,.35)" stroke="#ff3b3f" stroke-width=".6" stroke-linejoin="round" d="M196 6L184.5 13L172.2 18L147.6 28L131.2 35L114.8 39L91.8 41L73.8 39L59 35L61.5 47L53.3 58L28.7 58L18 71L5.7 65L9.8 80L16.4 100L32.8 107L55.8 109L68 118L69.7 107L90.2 103L116.4 93L118 83L127 78L154 79L143.5 70L143.5 63L143.5 50L151.7 42L172.2 27Z"/></svg>
+  <div class="bg-words">
+    <div class="bg-row">GÜVENİLİR · TARAFSIZ · KAYNAKLI · GÜVENİLİR · TARAFSIZ · KAYNAKLI · GÜVENİLİR · TARAFSIZ · KAYNAKLI · GÜVENİLİR · TARAFSIZ · KAYNAKLI · </div>
+    <div class="bg-row">TARAFSIZ · GÜVENİLİR · 60 SANİYE · TARAFSIZ · GÜVENİLİR · 60 SANİYE · TARAFSIZ · GÜVENİLİR · 60 SANİYE · TARAFSIZ · GÜVENİLİR · 60 SANİYE · </div>
+    <div class="bg-row">GÜVENİLİR · TARAFSIZ · KAYNAKLI · GÜVENİLİR · TARAFSIZ · KAYNAKLI · GÜVENİLİR · TARAFSIZ · KAYNAKLI · GÜVENİLİR · TARAFSIZ · KAYNAKLI · </div>
+    <div class="bg-row">TARAFSIZ · GÜVENİLİR · 60 SANİYE · TARAFSIZ · GÜVENİLİR · 60 SANİYE · TARAFSIZ · GÜVENİLİR · 60 SANİYE · TARAFSIZ · GÜVENİLİR · 60 SANİYE · </div>
+  </div>
+</div>
 
 <div class="ticker">
   <div class="wrap">
