@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://60saniyedekibris.github.io/sitemap.xml
