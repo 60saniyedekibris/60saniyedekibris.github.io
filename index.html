@@ -126,7 +126,7 @@
   .tip h2 { margin-bottom: 6px; }
   .tip p { color: var(--muted); max-width: 560px; }
 
-  .quick .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; padding-bottom: 24px; }
+  .quick .wrap { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; padding-bottom: 24px; }
   .qbtn { display: flex; flex-direction: column; gap: 2px; padding: 16px 20px; border-radius: 12px; background: var(--panel);
     border: 1px solid var(--line); font-weight: 700; transition: border-color .15s; }
   .qbtn:hover { border-color: var(--red); }
@@ -261,6 +261,7 @@
 
   <section class="quick">
     <div class="wrap">
+      <a class="qbtn" href="kibris-doviz-kurlari/">💷 Döviz çevirici <small>Sterlin, Euro, Dolar kaç TL?</small></a>
       <a class="qbtn" href="https://kteb.org/dp/?lang=tr" target="_blank" rel="noopener">💊 Nöbetçi eczaneler <small>Kıbrıs Türk Eczacılar Birliği</small></a>
       <a class="qbtn" href="https://www.facebook.com/K%C4%B1br%C4%B1s-T%C3%BCrk-Elektrik-Kurumu-138599069805106" target="_blank" rel="noopener">⚡ Planlı elektrik kesintileri <small>KIB-TEK resmi sayfası</small></a>
     </div>
