@@ -293,8 +293,8 @@
           '<span><b>Dolar</b><span class="v">' + tl(1 / r.USD) + '</span></span></span>';
         show();
       }).catch(function () {});
-    var cities = ['Lefkoşa', 'Girne', 'Mağusa'];
-    fetch('https://api.open-meteo.com/v1/forecast?latitude=35.17,35.34,35.12&longitude=33.36,33.32,33.94&current=temperature_2m&timezone=auto')
+    var cities = ['Lefkoşa', 'Girne', 'Mağusa', 'Lefke'];
+    fetch('https://api.open-meteo.com/v1/forecast?latitude=35.17,35.34,35.12,35.11&longitude=33.36,33.32,33.94,32.85&current=temperature_2m&timezone=auto')
       .then(function (r) { return r.json(); })
       .then(function (j) {
         var h = '<span class="grp"><span class="lbl">HAVA</span>';
