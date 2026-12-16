@@ -26,9 +26,9 @@
 
   /* Üst bant */
   .bg { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
-  .bg-map { position: absolute; top: 50%; left: 50%; width: min(1400px, 160vw); transform: translate(-50%,-50%); opacity: .13; }
+  .bg-map { position: absolute; top: 50%; left: 50%; width: min(700px, 90vw); transform: translate(-50%,-50%); opacity: .13; }
   .bg-words { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: space-around; transform: rotate(-8deg) scale(1.2); }
-  .bg-row { white-space: nowrap; font-size: clamp(3rem, 9vw, 7rem); font-weight: 900; letter-spacing: .02em;
+  .bg-row { white-space: nowrap; font-size: clamp(1.6rem, 4.5vw, 3.5rem); font-weight: 900; letter-spacing: .02em;
     color: transparent; -webkit-text-stroke: 1px rgba(255,255,255,.06); animation: kay 60s linear infinite; }
   .bg-row:nth-child(even) { animation-direction: reverse; -webkit-text-stroke-color: rgba(215,20,26,.12); }
   @keyframes kay { from { transform: translateX(0); } to { transform: translateX(-50%); } }
